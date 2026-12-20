@@ -1,2 +1,30 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Coral · reference: reference/index.html
+ * nav: top bar with two equal post actions + labelled sidebar, menu under 60rem · states: loading, empty, error, full on every data region
+ * axes: light/grotesk-sans/warm · posture: restrained */
 @import url('./tokens.css');
 @import url('./base.css');
+
+/* App layout sizes. Colours, type and spacing come from tokens.css only. */
+:root {
+  --topbar-h: 64px;
+  --sidebar-w: 232px;
+  --control-h: 44px;
+  --container: 1600px;
+  --gutter: 24px;
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+/* Headings here hold data, such as a route, beside a status: they use the full line. */
+h1 {
+  max-width: none;
+}
+
+/* An announcement area stays in the page while empty, but takes no space in the layout. */
+[role='status']:empty {
+  position: absolute;
+}

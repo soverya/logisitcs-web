@@ -1,0 +1,8 @@
+.amount {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.none {
+  color: var(--color-muted);
+}

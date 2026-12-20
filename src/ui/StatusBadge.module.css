@@ -1,0 +1,16 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.live svg {
+  color: var(--color-accent-2);
+}
+.agreed svg {
+  color: var(--color-success);
+}
+.closed {
+  color: var(--color-muted);
+}

@@ -1,0 +1,27 @@
+.dialog {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 30rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-cotton);
+  color: var(--color-ink);
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+}
+.dialog::backdrop {
+  background: color-mix(in oklab, var(--color-ink) 45%, transparent);
+}
+.content {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+.error {
+  color: var(--color-error);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+}
