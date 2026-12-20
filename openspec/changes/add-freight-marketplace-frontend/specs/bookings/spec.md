@@ -11,7 +11,7 @@ The Bookings page SHALL list `GET /api/v1/bookings`, newest first, with a status
 - the agreed price;
 - the status;
 - the booking date;
-- the user's side;
+- the user's side, and the other company's name;
 - the listing's route and pickup window, when that listing is visible.
 
 The page SHALL poll every 60 seconds while visible.

@@ -98,15 +98,15 @@ The confirmation SHALL state the consequence, for example "Accepting rejects the
 - **THEN** the confirmation says the other 3 pending offers will be rejected and the listing will be booked
 
 ### Requirement: Company identity display
-The API returns company IDs but not company names, so the app SHALL show:
-- the user's own company as its name with the label "your company";
-- any other company as "Company" followed by the first eight characters of its ID.
-
-The same company SHALL get the same label everywhere.
+The app SHALL show every company by the name the API returns with the listing, offer or booking. It SHALL add the label "your company" to the user's own company. The same company SHALL get the same label everywhere.
 
 #### Scenario: Another company's offer
-- **WHEN** the owner views an offer from a company with ID `3f9c2a71-...`
-- **THEN** the offer shows "Company 3f9c2a71"
+- **WHEN** the owner views an offer whose `offerer_company` is named "Nordic Freight"
+- **THEN** the offer shows "Nordic Freight"
+
+#### Scenario: Own company
+- **WHEN** an item belongs to the user's company
+- **THEN** its name is shown with the label "your company"
 
 ### Requirement: Visual and accessibility baseline
 Every page SHALL meet these rules:

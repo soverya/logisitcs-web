@@ -6,7 +6,7 @@ The repo holds no application code yet. It contains:
 - a static style reference: `index.html`, `app.css` and `app.js`;
 - the Hallmark Coral tokens: `tokens.css` (palette, type, spacing, motion) and `base.css` (focus, reduced motion, overflow rules).
 
-The backend is the Logistics API at `168da17`. It publishes `/openapi.json` and sends no CORS headers. Its token lasts 30 minutes and cannot be refreshed. It has no push, and it returns `404` for items a company may not see. For motivation and scope see `proposal.md`; for behavior see the specs under `specs/`.
+The backend is the Logistics API at `7611a61`. It publishes `/openapi.json` and sends no CORS headers. Its access token lasts 30 minutes; sign-in also sets a refresh cookie, but no refresh endpoint exists yet, so the app cannot renew a session. Listings, offers and bookings embed the companies' names, and an accepted offer carries its `booking_id`. It has no push, and it returns `404` for items a company may not see. For motivation and scope see `proposal.md`; for behavior see the specs under `specs/`.
 
 ## Goals / Non-Goals
 
@@ -90,8 +90,7 @@ For edits (PATCH), the form's "dirty fields" decide the request body. A cleared 
 ### 7. Session in `sessionStorage`, drafts in `localStorage`
 - **The token and its `expires_at`** go in `sessionStorage`. They survive a reload in the same tab (the spec) and are cleared when the tab closes. An `httpOnly` cookie is not possible: the API only accepts a bearer header, and it is on another origin with no CORS.
 - **A session store** (a React context) holds the token, `/me` and a timer that raises the expiry notice 2 minutes before `expires_at`. Signing in again from that notice swaps the token without unmounting the page.
-- **Form drafts** go in `localStorage`, keyed `draft:<company_id>:<form>`. They are saved, debounced, while a listing or offer form is dirty, deleted on successful submit, and deleted for that company on deliberate sign-out.
-- **"Created here" listing IDs** for My listings go in `localStorage`, keyed `created:<company_id>`.
+- **Form drafts** go in `localStorage`, keyed `draft:<company_id>:<form>`. They are saved on each change while a listing or offer form is dirty, deleted on successful submit, and deleted for that company on deliberate sign-out.
 
 **Rejected:** keeping the token in memory only, because it fails the reload requirement, and keeping it in `localStorage`, because it lives longer than needed and is shared across tabs.
 
@@ -109,12 +108,11 @@ For edits (PATCH), the form's "dirty fields" decide the request body. A cleared 
 Hallmark `sloplint` runs over `src/**/*.css` and the built pages, with `--scope app`.
 - **Tailwind:** rejected, because the token system already exists as CSS variables and utility classes would duplicate it.
 
-### 9. My listings is assembled on the client
-Two sources are merged, with duplicates removed by listing ID:
-- the IDs this browser created, from `localStorage`;
-- the `listing_id`s of the company's bookings.
+### 9. My listings reads the API's own-listings endpoint
+`GET /listings/mine` returns the company's listings in every status, newest first, with a `status` filter and cursor paging. The page shows one status at a time, as tabs held in the URL (default Open), and pages with the same `useInfiniteQuery` approach as search.
+- **Loading every status and grouping on the client:** rejected, because with cursor paging a group would look complete when it is not.
 
-Each listing is fetched with `useQueries`. Results that return `404` are dropped, and IDs that keep returning `404` are pruned from storage. The rest are grouped by status. This is the documented workaround from the proposal, and is replaced when the API adds a my-listings endpoint.
+Company names come from the embedded `company`, `offerer_company`, `owner_company` and `booker_company` objects, so no extra requests are needed. Links from an accepted offer to its booking use the offer's `booking_id`.
 
 ### 10. Testing
 - **Unit tests (Vitest):** money and decimal parsing, the UTC "today" rule, error-code mapping, and mapping `422` details to fields.
@@ -134,7 +132,7 @@ The supported setup is: the Logistics API running on `http://localhost:8000`, an
 src/
   api/        schema.d.ts (generated), client.ts, errors.ts, queries/ (one file per resource)
   session/    session store, expiry notice, route guard
-  lib/        money.ts, decimals.ts, dates.ts, drafts.ts, created-listings.ts
+  lib/        money.ts, decimals.ts, dates.ts, drafts.ts
   ui/         primitives (Button, Field, Tabs, StatusBadge, DataState, ConfirmDialog, Money, CompanyLabel)
   shell/      top bar, sidebar, layout
   features/   auth/, search/, listings/, offers/, bookings/
@@ -146,9 +144,8 @@ src/
 - **A token in `sessionStorage` is readable by injected script.**
   - Mitigation now: no inline scripts, no `dangerouslySetInnerHTML`, and the 30-minute token lifetime. A strict CSP comes with the production work.
   - Long-term: the API should move to `httpOnly` cookies.
-- **My listings can miss listings posted on other devices.**
-  - Mitigation: the page says so and points to search, where the company's own Open listings are marked.
-  - Fix: the API's my-listings endpoint, as noted in the proposal.
+- **The API is still changing.** Its plan adds a refresh endpoint, listing summaries on offers and bookings, a single-booking endpoint, and pagination on offers and bookings.
+  - Mitigation: regenerate the types with `npm run api:types`; changed shapes show up as type errors. Paginated offer and booking lists would need a follow-up change here.
 - **Polling load grows with open tabs and users.**
   - Mitigation: polls pause in hidden tabs and run only on pages that need them.
   - Long-term: a `changed_since` filter or push on the API.

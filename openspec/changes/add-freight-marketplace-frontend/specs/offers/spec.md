@@ -45,7 +45,7 @@ The My offers page SHALL list the company's offers from `GET /api/v1/offers`, ne
 
 #### Scenario: Offer accepted while watching
 - **WHEN** a poll finds that one of the company's offers changed to Accepted
-- **THEN** the row shows Accepted, a notice says the offer was accepted, and it links to the new booking
+- **THEN** the row shows Accepted, a notice says the offer was accepted, and it links to the booking named by the offer's `booking_id`
 
 #### Scenario: Listing no longer visible
 - **WHEN** an offer's listing returns `404`
@@ -67,7 +67,7 @@ After confirmation, the offerer SHALL be able to withdraw its own Pending offer 
 - **THEN** the app reloads the offer and shows its current status
 
 ### Requirement: Offers on my listing
-On its own listing, the owner SHALL see the offers from `GET /api/v1/listings/{id}/offers`, newest first. Each offer SHALL show its price, its difference from the asking price, the offering company's label and its status. The owner SHALL be able to filter by status, and the list SHALL poll every 30 seconds while visible and the listing is Open.
+On its own listing, the owner SHALL see the offers from `GET /api/v1/listings/{id}/offers`, newest first. Each offer SHALL show its price, its difference from the asking price, the offering company's name and its status. The owner SHALL be able to filter by status, and the list SHALL poll every 30 seconds while visible and the listing is Open.
 
 #### Scenario: New offer arrives
 - **WHEN** a poll returns a pending offer that was not shown before

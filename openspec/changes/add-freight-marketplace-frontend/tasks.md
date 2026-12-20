@@ -24,6 +24,7 @@
 - [ ] 3.2 Build DataState (loading, empty, error with retry, full); verify a component test cycles through all four states
 - [ ] 3.3 Build the shell (top bar with Post cargo and Post capacity, company name, account menu, labelled sidebar with the current page marked, menu below 60rem); verify component tests for `aria-current`, the menu toggle and Escape, and a Playwright check at 390px and 1440px
 - [ ] 3.4 Add routing with a protected layout and `?next=` redirect; verify tests for a deep link while signed out and a signed-in user opening `/sign-in`
+- [ ] 3.5 Change CompanyLabel to show the company name the API returns, with "your company" on the own company; verify component tests for both
 
 ## 4. Accounts and session (account-session)
 
@@ -43,17 +44,17 @@
 
 ## 6. Listing management (listing-management)
 
-- [ ] 6.1 Build the listing form (create mode) with Zod rules mirroring the API and `422` mapping, recording the created ID for My listings; verify tests for same origin and destination, a past pickup window, a server `422` and a successful create opening the detail page
+- [ ] 6.1 Build the listing form (create mode) with Zod rules mirroring the API and `422` mapping; verify tests for same origin and destination, a past pickup window, a server `422` and a successful create opening the detail page
 - [ ] 6.2 Build the listing detail page with role-based actions (owner, other company, booker read-only, "Pickup window passed"); verify a component test for each role and status
 - [ ] 6.3 Add edit mode sending only changed fields, `null` for cleared optional fields, and `409 listing_not_open` handling; verify tests that inspect the PATCH body
 - [ ] 6.4 Add cancel with a confirmation stating the number of pending offers, the booked-listing link to its booking, and `409 illegal_status_transition` handling; verify MSW tests
-- [ ] 6.5 Build My listings from created IDs plus booking listing IDs, with duplicates removed, `404`s dropped, grouping by status and the completeness notice; verify a test with one local listing, one from a booking and one `404`
+- [ ] 6.5 Build My listings from `GET /listings/mine` with status tabs held in the URL (default Open), "Show more" paging and the empty state; verify MSW tests for the default status, a changed status, a second page and no listings
 
 ## 7. Offers (offers)
 
 - [ ] 7.1 Build the offer form (asking price by omitting `price_minor`, a counter-offer in euros, a required price when the listing has none) and the existing-pending-offer view; verify tests for the three price cases and for `pending_offer_exists`
 - [ ] 7.2 Map offer failures (`listing_not_open`, `listing_expired`, `422 listing_id`) to their own messages, refreshing the listing; verify MSW tests for each
-- [ ] 7.3 Build My offers with a status filter (default Pending), the listing route or "Listing not available", the Rejected explanation, a 60 s poll and the accepted notice linking to the booking; verify tests with fake timers and a status change between polls
+- [ ] 7.3 Build My offers with a status filter (default Pending), the listing route or "Listing not available", the Rejected explanation, a 60 s poll and the accepted notice linking to the booking through `booking_id`; verify tests with fake timers and a status change between polls
 - [ ] 7.4 Add withdraw with confirmation and `offer_not_pending` handling; verify MSW tests
 - [ ] 7.5 Build the owner's offers section (newest first, a status filter, the difference from the asking price, company labels, a 30 s poll while Open, a live-region announcement for new offers, the empty state); verify tests with fake timers
 - [ ] 7.6 Add accept with a confirmation counting the other pending offers, showing the booking afterwards, and handling races (`listing_not_open`, `offer_not_pending`, `listing_expired`); verify MSW tests that check the invalidated listing, offers and bookings
@@ -61,7 +62,7 @@
 
 ## 8. Bookings (bookings)
 
-- [ ] 8.1 Build the bookings list (status filter defaulting to Active, side labels from `booker_company_id`, listing route, 60 s poll, the counterpart-cancelled notice); verify tests for both sides and a status change between polls
+- [ ] 8.1 Build the bookings list (status filter defaulting to Active, side labels from `booker_company_id`, the other company's name, listing route, 60 s poll, the counterpart-cancelled notice); verify tests for both sides and a status change between polls
 - [ ] 8.2 Build the booking detail page from list data, working after a reload and showing "not available" when missing; verify tests for reload and an unknown ID
 - [ ] 8.3 Add cancel (either side, confirmation about the listing reopening) and complete (owner only), with `403` and `booking_not_active` handling; verify MSW tests that check both the booking and the listing status after each action
 

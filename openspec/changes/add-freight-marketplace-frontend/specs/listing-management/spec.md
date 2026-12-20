@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Lets a company post cargo or spare capacity as a listing, read any listing it may see, edit or cancel its own open listings, and find its own listings again despite the API having no "my listings" endpoint.
+Lets a company post cargo or spare capacity as a listing, read any listing it may see, edit or cancel its own open listings, and see all of its own listings in every status.
 
 ## ADDED Requirements
 
@@ -85,24 +85,20 @@ After confirmation, the owner SHALL be able to cancel an Open listing (`POST /ap
 - **WHEN** cancel returns `409 illegal_status_transition`
 - **THEN** the app reloads the listing and shows its current status
 
-### Requirement: Finding own listings
-The My listings page SHALL combine two sources:
-- listings this browser remembers creating;
-- listings referenced by the company's bookings.
+### Requirement: Own listings
+The My listings page SHALL list the company's listings from `GET /api/v1/listings/mine`, newest first, one status at a time, with Open shown by default. It SHALL load further results with a "Show more" control that uses `next_cursor`, and SHALL request 50 per page.
 
-It SHALL load each one, drop any that return `404`, group them by status, and state that listings posted from other browsers or devices may be missing.
-
-#### Scenario: Listing created here appears
+#### Scenario: New listing appears
 - **WHEN** the user creates a listing and opens My listings
-- **THEN** that listing appears under Open
+- **THEN** that listing appears under Open, wherever it was posted from
 
-#### Scenario: Booked listing from another device
-- **WHEN** a listing posted from another device has a booking
-- **THEN** it appears on My listings through the company's bookings
+#### Scenario: Another status
+- **WHEN** the user chooses Booked
+- **THEN** the request sends `status=BOOKED`, only Booked listings are shown, and the choice is kept in the URL
 
-#### Scenario: Completeness notice
-- **WHEN** My listings is shown
-- **THEN** the page states that open listings posted from other browsers may not appear, and points to Find listings, where they are marked as the company's own
+#### Scenario: No listings in a status
+- **WHEN** the company has no Open listings
+- **THEN** the page says that listings the company posts appear here, and offers to post one
 
 ### Requirement: Expired open listings
 An Open listing whose pickup end is before today (UTC) can no longer take offers, so the app SHALL label it "Pickup window passed" and SHALL NOT show the offer form on it.
