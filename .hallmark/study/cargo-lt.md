@@ -84,3 +84,7 @@ The structure is what makes the site work. The 2009-era surface is the part to l
 ## Hallmark routing for the build
 
 This is an **app screen** (`flow.md` § App screens), genre **modern-minimal**, job: *find loads / post a load*.
+
+## Built reference
+
+The static screen built from this study lives in `reference/` (`reference/index.html`, `app.css`, `app.js`, plus the Coral `tokens.css` and `base.css` it imports). It is a style reference only; the app lives in `src/`.
