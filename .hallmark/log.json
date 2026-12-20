@@ -1,0 +1,25 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "coral",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "none (app)",
+  "nav": "top bar + labelled sidebar",
+  "footer": "one line of links + legal placeholder",
+  "imagery": "none",
+  "photos": [],
+  "entry": "tool-first",
+  "fingerprint": "two-column panels, tabbed, country matrix",
+  "sections": [
+   "exchange matrix",
+   "company check",
+   "community feed"
+  ],
+  "signature": "country matrix with lane-count toggles",
+  "waived": [],
+  "prompt": "study cargo.lt and repeat it, lighter and roomier",
+  "date": "2026-12-19",
+  "mode": "build"
+ }
+]
