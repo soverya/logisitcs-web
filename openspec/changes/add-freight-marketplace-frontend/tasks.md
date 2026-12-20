@@ -2,11 +2,11 @@
 
 ## 1. Project setup
 
-- [ ] 1.1 Move `index.html`, `app.css` and `app.js` into `reference/` and update `.hallmark/` notes to point there; verify the reference still renders from `reference/index.html`
-- [ ] 1.2 Scaffold a Vite React TypeScript app at the repo root with strict TypeScript; verify `npm run dev` serves a page and `npm run build` succeeds
+- [x] 1.1 Move `index.html`, `app.css` and `app.js` into `reference/` and update `.hallmark/` notes to point there; verify the reference still renders from `reference/index.html`
+- [x] 1.2 Scaffold a Vite React TypeScript app at the repo root with strict TypeScript; verify `npm run dev` serves a page and `npm run build` succeeds
 - [ ] 1.3 Configure `server.proxy` for `/api` and `/health` to `http://localhost:8000`; verify `fetch('/health')` from the dev page returns `{ "status": "ok" }` with the API running
-- [ ] 1.4 Copy `tokens.css` and `base.css` into `src/styles/` unchanged, import them at the entry, and add the General Sans (Fontshare) and Geist Mono (Google Fonts) `<link>` tags to `index.html`; verify in the browser that body text renders in General Sans and the page uses the Coral paper colour
-- [ ] 1.5 Add Vitest, Testing Library, MSW, Playwright, ESLint and Prettier with npm scripts (`test`, `test:e2e`, `lint`, `typecheck`); verify each script runs on the empty app
+- [x] 1.4 Copy `tokens.css` and `base.css` into `src/styles/` unchanged, import them at the entry, and add the General Sans (Fontshare) and Geist Mono (Google Fonts) `<link>` tags to `index.html`; verify in the browser that body text renders in General Sans and the page uses the Coral paper colour
+- [x] 1.5 Add Vitest, Testing Library, MSW, Playwright, ESLint and Prettier with npm scripts (`test`, `test:e2e`, `lint`, `typecheck`); verify each script runs on the empty app
 - [ ] 1.6 Add `npm run api:types` (openapi-typescript from `/openapi.json`) and commit the generated `src/api/schema.d.ts` plus an `openapi.json` snapshot; verify `npm run typecheck` passes and the types include `Listing`, `Offer` and `Booking`
 
 ## 2. API client and data rules (api-client)
