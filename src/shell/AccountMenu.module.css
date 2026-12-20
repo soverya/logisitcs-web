@@ -1,0 +1,53 @@
+.account {
+  position: relative;
+  min-width: 0;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  max-width: 100%;
+  min-height: var(--control-h);
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-ink);
+  font-weight: 500;
+  cursor: pointer;
+}
+.toggle:hover {
+  background: var(--color-paper-2);
+}
+.toggle:active {
+  background: var(--color-paper-3);
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 0;
+}
+.toggle svg {
+  flex: none;
+}
+.company {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.panel {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  right: 0;
+  z-index: var(--z-dropdown);
+  display: grid;
+  gap: var(--space-sm);
+  width: max-content;
+  max-width: 18rem;
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  background: var(--color-cotton);
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+}
+.email {
+  overflow-wrap: anywhere;
+}
