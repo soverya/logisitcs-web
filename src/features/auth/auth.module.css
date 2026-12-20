@@ -1,0 +1,13 @@
+/* Hallmark · shape: app screen · theme: Coral, tokens in src/styles/tokens.css · posture: restrained */
+.page {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--gutter);
+}
+.form {
+  display: grid;
+  gap: var(--space-md);
+}
