@@ -1,0 +1,13 @@
+dist
+reference
+node_modules
+coverage
+playwright-report
+test-results
+openspec
+.hallmark
+.agents
+.claude
+src/api/schema.d.ts
+public/mockServiceWorker.js
+package-lock.json
