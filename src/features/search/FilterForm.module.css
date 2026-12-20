@@ -1,0 +1,32 @@
+/* Hallmark · shape: app screen · theme: Coral, tokens in src/styles/tokens.css · posture: restrained */
+.form {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-cotton);
+  box-shadow: var(--edge-stock), var(--shadow-card);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+@media (max-width: 75rem) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 40rem) {
+  .form {
+    padding: var(--space-md);
+  }
+  .fields {
+    gap: var(--space-sm);
+  }
+}

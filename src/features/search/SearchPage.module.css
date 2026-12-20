@@ -1,0 +1,10 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.sort {
+  width: 100%;
+  max-width: 16rem;
+}

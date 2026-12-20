@@ -1,0 +1,9 @@
+.more {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  padding-block: var(--space-md);
+}
+.more > p {
+  color: var(--color-muted);
+}

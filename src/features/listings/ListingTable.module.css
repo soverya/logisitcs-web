@@ -1,0 +1,10 @@
+.own,
+.note {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-accent-2);
+}
+.note {
+  color: var(--color-muted);
+}
